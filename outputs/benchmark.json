@@ -1,0 +1,62 @@
+{
+  "models": [
+    {
+      "model": "qwen2.5:0.5b",
+      "load_s": 0.86,
+      "tokens_per_s": 71.9,
+      "total_s": 0.49,
+      "memory_gb": 0.46,
+      "answer": "Under pass-by-reference, `swap(a, b)` modifies the caller's variables `a` and `b` directly, without creating a new local copy."
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "load_s": 1.34,
+      "tokens_per_s": 34.77,
+      "total_s": 0.79,
+      "memory_gb": 1.11,
+      "answer": "Under pass-by-reference, the `swap(a, b)` function modifies the caller's variables `a` and `b`."
+    },
+    {
+      "model": "qwen2.5:3b",
+      "load_s": 1.61,
+      "tokens_per_s": 17.73,
+      "total_s": 1.94,
+      "memory_gb": 2.09,
+      "answer": "Under pass-by-reference, the `swap(a, b)` function directly manipulates the caller's variables `a` and `b` by exchanging their values."
+    }
+  ],
+  "temperature": [
+    {
+      "temperature": 0.0,
+      "distinct": 2,
+      "n": 5,
+      "sample": "A closure is like a time capsule that preserves the state of a function along with its environment, allowing it to maintain access to variables from its outer scope even after the outer function has finished executing."
+    },
+    {
+      "temperature": 0.8,
+      "distinct": 5,
+      "n": 5,
+      "sample": "A closure is like a time capsule that not only preserves the contents (the original function and its scoped variables) but also the conditions (context) in which it was created, allowing it to function independently even after the original container has been closed."
+    },
+    {
+      "temperature": 1.5,
+      "distinct": 5,
+      "n": 5,
+      "sample": "A closure is like a time capsule that contains a function and its closed-in, scoped variables, sealed off from the outside world, ready to be retrieved and executed at any time."
+    }
+  ],
+  "num_ctx": [
+    {
+      "num_ctx": 2048,
+      "memory_gb": 2.09
+    },
+    {
+      "num_ctx": 8192,
+      "memory_gb": 2.42
+    },
+    {
+      "num_ctx": 32768,
+      "memory_gb": 3.38
+    }
+  ]
+}

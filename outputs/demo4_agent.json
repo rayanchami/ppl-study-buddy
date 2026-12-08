@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "question": "How many days do I have between the bonus presentation and the final exam?",
+      "answer": "You have 4 days between the bonus presentation and the final exam.",
+      "steps": 2,
+      "trace": [
+        {
+          "step": 1,
+          "tool": "days_between",
+          "args": {
+            "end": "2026-12-12",
+            "start": "2026-12-08"
+          },
+          "result": "4 days from 2026-12-08 to 2026-12-12"
+        }
+      ]
+    },
+    {
+      "question": "The bonus is worth how many percent? If my grade is 78%, what is it with the full bonus added?",
+      "answer": "With the full bonus added, your grade would be 85.8%.",
+      "steps": 2,
+      "trace": [
+        {
+          "step": 1,
+          "tool": "calculator",
+          "args": {
+            "expression": "78 + (78 * 0.1)"
+          },
+          "result": "85.8"
+        }
+      ]
+    }
+  ],
+  "tool_reliability": [
+    {
+      "model": "qwen2.5:0.5b",
+      "correct_calls": 3,
+      "tries": 3
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "correct_calls": 3,
+      "tries": 3
+    },
+    {
+      "model": "qwen2.5:3b",
+      "correct_calls": 3,
+      "tries": 3
+    }
+  ]
+}

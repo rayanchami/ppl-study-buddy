@@ -1,0 +1,5 @@
+ollama>=0.5
+pydantic>=2
+rich>=13
+numpy
+matplotlib

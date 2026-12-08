@@ -1,0 +1,65 @@
+{
+  "routes": [
+    {
+      "message": "Can you explain pass-by-name with an example?",
+      "intent": "concept_question",
+      "topic": "pass-by-name in Programming Languages",
+      "confidence": 1.0
+    },
+    {
+      "message": "When is the bonus presentation and how long should it be?",
+      "intent": "quiz_request",
+      "topic": "bonus presentation duration and timing",
+      "confidence": 1.0
+    },
+    {
+      "message": "Quiz me on lambda calculus!",
+      "intent": "quiz_request",
+      "topic": "lambda calculus",
+      "confidence": 1.0
+    },
+    {
+      "message": "How many days are there between Dec 7 and Dec 12?",
+      "intent": "calculation",
+      "topic": "date math",
+      "confidence": 1.0
+    },
+    {
+      "message": "What's a good pizza place near campus?",
+      "intent": "off_topic",
+      "topic": "pizza place near campus",
+      "confidence": 1.0
+    },
+    {
+      "message": "why does my closure remember a variable after the outer function returned",
+      "intent": "concept_question",
+      "topic": "closure and variable scope in programming languages",
+      "confidence": 0.95
+    }
+  ],
+  "quiz": {
+    "question": "Which of the following expressions in lambda calculus represents the identity function, i.e., f(x) = x for all x? ",
+    "options": [
+      "\u03bbx.x",
+      "\u03bbx.x(x)",
+      "\u03bbx.x(x) + 1",
+      "\u03bbx.x(x) * 2"
+    ],
+    "correct_index": 0,
+    "explanation": "The correct answer is the first option, \u03bbx.x, which represents the identity function."
+  },
+  "reliability": [
+    {
+      "model": "qwen2.5:0.5b",
+      "prompt_only_valid": 3,
+      "schema_valid": 5,
+      "tries": 8
+    },
+    {
+      "model": "qwen2.5:3b",
+      "prompt_only_valid": 8,
+      "schema_valid": 8,
+      "tries": 8
+    }
+  ]
+}

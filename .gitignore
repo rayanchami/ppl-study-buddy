@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# rebuilt automatically from docs/ on each run
+outputs/index.json

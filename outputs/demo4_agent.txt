@@ -1,0 +1,19 @@
+─── Demo 4 - Tool calling agent  (model: qwen2.5:3b, tools: search_course_notes, days_between, calculator) ───
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+You > How many days do I have between the bonus presentation and the final exam?
+step 1  tool call -> days_between(end='2026-12-12', start='2026-12-08')
+           result -> 4 days from 2026-12-08 to 2026-12-12
+╭─ Final answer (step 2) ────────────────────────────────────────────────────────────────────────────────────╮
+│ You have 4 days between the bonus presentation and the final exam.                                         │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+You > The bonus is worth how many percent? If my grade is 78%, what is it with the full bonus added?
+step 1  tool call -> calculator(expression='78 + (78 * 0.1)')
+           result -> 85.8
+╭─ Final answer (step 2) ────────────────────────────────────────────────────────────────────────────────────╮
+│ With the full bonus added, your grade would be 85.8%.                                                      │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+───────────────────────────────── Which model sizes can call tools reliably? ─────────────────────────────────
+  qwen2.5:0.5b: correct days_between call 3/3
+  qwen2.5:1.5b: correct days_between call 3/3
+    qwen2.5:3b: correct days_between call 3/3

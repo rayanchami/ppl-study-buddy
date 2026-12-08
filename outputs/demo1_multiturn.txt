@@ -1,0 +1,71 @@
+─────────────────────────── Demo 1 - Multi-turn conversation  (model: qwen2.5:3b) ────────────────────────────
+You > Hi! I'm getting ready for my Principles of Programming Languages final.
+╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Great preparation plan! Make sure to review syntax, semantics, and key programming paradigms like          │
+│ procedural, object-oriented, and functional programming. Practice with examples in different languages to  │
+│ solidify your understanding. Good luck with your final!                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 72 tok | output 47 tok | 17.6 tok/s | total 6.02 s
+You > What's the difference between static and dynamic scoping?
+╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Static scoping resolves variables based on the structure of the code at compile time, using information    │
+│ defined in the program's source code. Dynamic scoping, on the other hand, resolves variables based on the  │
+│ runtime environment, where the value of a variable depends on where the code is executed at runtime. In    │
+│ static scoping, you can use `function scope` and `block scope` (like in JavaScript with `let` and          │
+│ `const`). Dynamic scoping is less common in modern languages but can be seen in some older languages or in │
+│ specific contexts.                                                                                         │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 139 tok | output 111 tok | 17.3 tok/s | total 6.66 s
+You > Can you show a tiny Python example of the first one?
+╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Sure! Here's a simple example in Python demonstrating static scoping:                                      │
+│                                                                                                            │
+│ ```python                                                                                                  │
+│ def outer_function():                                                                                      │
+│     x = 10  # x is local to outer_function                                                                 │
+│     def inner_function():                                                                                  │
+│         print(x)  # x is accessible here because outer_function is in scope                                │
+│     inner_function()                                                                                       │
+│                                                                                                            │
+│ outer_function()                                                                                           │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ In this example, `x` is a local variable in `outer_function`, and it is accessible within `inner_function` │
+│ because `inner_function` is defined inside `outer_function`. This is static scoping in action.             │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 271 tok | output 113 tok | 17.1 tok/s | total 6.89 s
+You > Which of the two does Python use?
+╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Python uses static scoping by default. In Python, variables are looked up based on the nearest enclosing   │
+│ scope, which is a characteristic of static (or lexical) scoping. This means that when you define a         │
+│ function, any variables used within it are looked up in the nearest enclosing scope, whether that's the    │
+│ function itself, a higher-level function, or the global scope. This is different from dynamic scoping,     │
+│ where the value of a variable is determined at runtime, not at compile time.                               │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 401 tok | output 100 tok | 17.1 tok/s | total 6.11 s
+You > What exam did I say I was preparing for?
+╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│ It looks like you might have mentioned preparing for a Principles of Programming Languages exam. This      │
+│ course typically covers the fundamental concepts and principles of programming languages, including        │
+│ syntax, semantics, and different programming paradigms. If you have any specific questions or need further │
+│ explanations on these topics, feel free to ask!                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 520 tok | output 61 tok | 16.9 tok/s | total 3.9 s
+────────────────────────────────── Same last question, but with NO history ───────────────────────────────────
+You > What exam did I say I was preparing for?
+╭─ Study Buddy (no memory) ──────────────────────────────────────────────────────────────────────────────────╮
+│ You mentioned you were preparing for an exam on Principles of Programming Languages, so it sounds like the │
+│ exam you're referring to is likely the one covering the core concepts and theories of programming          │
+│ languages you've been studying in your course.                                                             │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+   Prompt grows every turn because the whole history is   
+                         re-sent                          
+┏━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┓
+┃ turn ┃ prompt tokens ┃ output tokens ┃ tok/s ┃ total s ┃
+┡━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━┩
+│    1 │            72 │            47 │  17.6 │    6.02 │
+│    2 │           139 │           111 │  17.3 │    6.66 │
+│    3 │           271 │           113 │  17.1 │    6.89 │
+│    4 │           401 │           100 │  17.1 │    6.11 │
+│    5 │           520 │            61 │  16.9 │     3.9 │
+└──────┴───────────────┴───────────────┴───────┴─────────┘
