@@ -1,71 +1,175 @@
 ─────────────────────────── Demo 1 - Multi-turn conversation  (model: qwen2.5:3b) ────────────────────────────
-You > Hi! I'm getting ready for my Principles of Programming Languages final.
+You > Hi, I'm Rayan. I keep mixing up static and dynamic scoping.
 ╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Great preparation plan! Make sure to review syntax, semantics, and key programming paradigms like          │
-│ procedural, object-oriented, and functional programming. Practice with examples in different languages to  │
-│ solidify your understanding. Good luck with your final!                                                    │
-╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 72 tok | output 47 tok | 17.6 tok/s | total 6.02 s
-You > What's the difference between static and dynamic scoping?
-╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Static scoping resolves variables based on the structure of the code at compile time, using information    │
-│ defined in the program's source code. Dynamic scoping, on the other hand, resolves variables based on the  │
-│ runtime environment, where the value of a variable depends on where the code is executed at runtime. In    │
-│ static scoping, you can use `function scope` and `block scope` (like in JavaScript with `let` and          │
-│ `const`). Dynamic scoping is less common in modern languages but can be seen in some older languages or in │
-│ specific contexts.                                                                                         │
-╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 139 tok | output 111 tok | 17.3 tok/s | total 6.66 s
-You > Can you show a tiny Python example of the first one?
-╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Sure! Here's a simple example in Python demonstrating static scoping:                                      │
+│ Hi Rayan! Mixing up static and dynamic scoping can be tricky. In static scoping, the scope of variables is │
+│ determined at compile time based on the structure of the program. In dynamic scoping, scopes are           │
+│ determined at runtime based on the execution context. A simple example in Python can help clarify:         │
 │                                                                                                            │
+│ Static Scoping:                                                                                            │
 │ ```python                                                                                                  │
-│ def outer_function():                                                                                      │
-│     x = 10  # x is local to outer_function                                                                 │
-│     def inner_function():                                                                                  │
-│         print(x)  # x is accessible here because outer_function is in scope                                │
-│     inner_function()                                                                                       │
+│ def outer():                                                                                               │
+│     x = 10                                                                                                 │
+│     def inner():                                                                                           │
+│         print(x)  # prints 10                                                                              │
+│     inner()                                                                                                │
 │                                                                                                            │
-│ outer_function()                                                                                           │
+│ outer()                                                                                                    │
 │ ```                                                                                                        │
 │                                                                                                            │
-│ In this example, `x` is a local variable in `outer_function`, and it is accessible within `inner_function` │
-│ because `inner_function` is defined inside `outer_function`. This is static scoping in action.             │
+│ Dynamic Scoping:                                                                                           │
+│ ```python                                                                                                  │
+│ def outer():                                                                                               │
+│     x = 10                                                                                                 │
+│     def inner():                                                                                           │
+│         print(x)  # prints 10 (or whatever x was set to at outer's call)                                   │
+│     inner()                                                                                                │
+│                                                                                                            │
+│ outer()                                                                                                    │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ In static scoping, `inner` doesn't have access to `x` from `outer` because `x` is not in its scope. In     │
+│ dynamic scoping, `inner` can access `x` from `outer` because it's in its current execution context.        │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 271 tok | output 113 tok | 17.1 tok/s | total 6.89 s
+prompt 75 tok | output 208 tok | 14.8 tok/s | total 18.39 s
+You > Can you explain the difference?
+╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Sure! The key difference between static and dynamic scoping lies in how scopes are resolved at runtime:    │
+│                                                                                                            │
+│ - **Static Scoping**: The scope of variables is determined at compile time based on the structure of the   │
+│ program. This means that a variable declared in a function is not accessible from within nested functions  │
+│ unless explicitly declared as `global` or `nonlocal`.                                                      │
+│                                                                                                            │
+│ - **Dynamic Scoping**: The scope of variables is determined at runtime based on the execution context. In  │
+│ languages with dynamic scoping, the value of a variable is looked up in the execution frame where the      │
+│ variable is called, not in the frame where it was defined. This can lead to unexpected behavior if not     │
+│ managed carefully.                                                                                         │
+│                                                                                                            │
+│ Here's a simple Python example to illustrate:                                                              │
+│                                                                                                            │
+│ Static Scoping:                                                                                            │
+│ ```python                                                                                                  │
+│ def outer():                                                                                               │
+│     x = 10                                                                                                 │
+│     def inner():                                                                                           │
+│         print(x)  # prints 10                                                                              │
+│     inner()                                                                                                │
+│                                                                                                            │
+│ outer()                                                                                                    │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ Dynamic Scoping:                                                                                           │
+│ ```python                                                                                                  │
+│ def outer():                                                                                               │
+│     x = 10                                                                                                 │
+│     def inner():                                                                                           │
+│         print(x)  # prints 10 (or whatever x was set to at outer's call)                                   │
+│     inner()                                                                                                │
+│                                                                                                            │
+│ outer()                                                                                                    │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ In static scoping, `inner` can only access `x` declared in `outer` if `x` is declared as `global` or       │
+│ `nonlocal` inside `inner`. In dynamic scoping, `inner` can access `x` from `outer` regardless of its       │
+│ visibility in `inner`, because the execution context of `inner` is determined by the call to `outer`.      │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 298 tok | output 315 tok | 14.4 tok/s | total 22.14 s
+You > Can you show a tiny Python example of the first one?
+╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Certainly! Here's a simple example in Python to illustrate static scoping:                                 │
+│                                                                                                            │
+│ ```python                                                                                                  │
+│ def outer():                                                                                               │
+│     x = 10                                                                                                 │
+│     def inner():                                                                                           │
+│         print(x)  # This will print 10 because x is in the scope of outer                                  │
+│     inner()                                                                                                │
+│                                                                                                            │
+│ outer()                                                                                                    │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ In this example, `x` is defined in the scope of `outer` and is accessible within `inner` because `inner`   │
+│ is defined inside `outer`. If you try to access `x` directly in `inner` without `outer`'s scope, it will   │
+│ raise a `NameError`:                                                                                       │
+│                                                                                                            │
+│ ```python                                                                                                  │
+│ def outer():                                                                                               │
+│     x = 10                                                                                                 │
+│     def inner():                                                                                           │
+│         print(x)  # This will raise a NameError because x is not in the scope of inner                     │
+│                                                                                                            │
+│ outer()                                                                                                    │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ This shows that `x` is only accessible within the scope of `outer`, not `inner`.                           │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 634 tok | output 187 tok | 13.9 tok/s | total 13.85 s
 You > Which of the two does Python use?
 ╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Python uses static scoping by default. In Python, variables are looked up based on the nearest enclosing   │
-│ scope, which is a characteristic of static (or lexical) scoping. This means that when you define a         │
-│ function, any variables used within it are looked up in the nearest enclosing scope, whether that's the    │
-│ function itself, a higher-level function, or the global scope. This is different from dynamic scoping,     │
-│ where the value of a variable is determined at runtime, not at compile time.                               │
+│ Python uses **static scoping** by default. In Python, variables are looked up based on their scope as      │
+│ determined at compile time, similar to static scoping. This means that if a variable is defined in an      │
+│ outer function, it can be accessed within inner functions defined inside that outer function, as long as   │
+│ the inner function is defined before the variable is used.                                                 │
+│                                                                                                            │
+│ Here's a simple example to illustrate this:                                                                │
+│                                                                                                            │
+│ ```python                                                                                                  │
+│ def outer():                                                                                               │
+│     x = 10                                                                                                 │
+│     def inner():                                                                                           │
+│         print(x)  # This will print 10 because x is in the scope of outer                                  │
+│     inner()                                                                                                │
+│                                                                                                            │
+│ outer()                                                                                                    │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ In this example, `x` is defined in the scope of `outer` and is accessible within `inner` because `inner`   │
+│ is defined inside `outer`.                                                                                 │
+│                                                                                                            │
+│ Python does not use dynamic scoping, which would look up the value of a variable based on the execution    │
+│ context at runtime, as it is not the default behavior. If you need dynamic scoping, you can use the        │
+│ `locals()` or `globals()` functions to simulate it, but it's not the default scoping behavior.             │
+│                                                                                                            │
+│ Here's an example of dynamic scoping in Python using `locals()`:                                           │
+│                                                                                                            │
+│ ```python                                                                                                  │
+│ def outer():                                                                                               │
+│     x = 10                                                                                                 │
+│     def inner():                                                                                           │
+│         print(locals()['x'])  # This will print 10 because x is in the locals of inner                     │
+│     inner()                                                                                                │
+│                                                                                                            │
+│ outer()                                                                                                    │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ In this dynamic scoping example, `x` is looked up in the `locals()` dictionary of the inner function,      │
+│ which contains the value of `x` from the outer function.                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 401 tok | output 100 tok | 17.1 tok/s | total 6.11 s
-You > What exam did I say I was preparing for?
+prompt 838 tok | output 327 tok | 13.7 tok/s | total 24.23 s
+You > What's my name, and which topic did I say I keep mixing up?
 ╭─ Study Buddy ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ It looks like you might have mentioned preparing for a Principles of Programming Languages exam. This      │
-│ course typically covers the fundamental concepts and principles of programming languages, including        │
-│ syntax, semantics, and different programming paradigms. If you have any specific questions or need further │
-│ explanations on these topics, feel free to ask!                                                            │
+│ It seems there might be a bit of confusion. To clarify:                                                    │
+│                                                                                                            │
+│ - You mentioned you keep mixing up static and dynamic scoping.                                             │
+│ - Your name is Rayan.                                                                                      │
+│                                                                                                            │
+│ So, you were talking about the difference between static and dynamic scoping, which is a topic in          │
+│ programming languages.                                                                                     │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 520 tok | output 61 tok | 16.9 tok/s | total 3.9 s
+prompt 1190 tok | output 57 tok | 13.7 tok/s | total 4.67 s
 ────────────────────────────────── Same last question, but with NO history ───────────────────────────────────
-You > What exam did I say I was preparing for?
+You > What's my name, and which topic did I say I keep mixing up?
 ╭─ Study Buddy (no memory) ──────────────────────────────────────────────────────────────────────────────────╮
-│ You mentioned you were preparing for an exam on Principles of Programming Languages, so it sounds like the │
-│ exam you're referring to is likely the one covering the core concepts and theories of programming          │
-│ languages you've been studying in your course.                                                             │
+│ I'm PPL Study Buddy, but to answer your question, I need to know your name and which topic you've been     │
+│ mixing up. Could you please share that with me?                                                            │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
    Prompt grows every turn because the whole history is   
                          re-sent                          
 ┏━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┓
 ┃ turn ┃ prompt tokens ┃ output tokens ┃ tok/s ┃ total s ┃
 ┡━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━┩
-│    1 │            72 │            47 │  17.6 │    6.02 │
-│    2 │           139 │           111 │  17.3 │    6.66 │
-│    3 │           271 │           113 │  17.1 │    6.89 │
-│    4 │           401 │           100 │  17.1 │    6.11 │
-│    5 │           520 │            61 │  16.9 │     3.9 │
+│    1 │            75 │           208 │  14.8 │   18.39 │
+│    2 │           298 │           315 │  14.4 │   22.14 │
+│    3 │           634 │           187 │  13.9 │   13.85 │
+│    4 │           838 │           327 │  13.7 │   24.23 │
+│    5 │          1190 │            57 │  13.7 │    4.67 │
 └──────┴───────────────┴───────────────┴───────┴─────────┘

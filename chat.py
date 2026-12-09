@@ -12,7 +12,7 @@ from rich.markup import escape
 
 from common import CHAT_MODEL, SYSTEM_PROMPT, stats, stat_line, bot_says
 from demo1_multiturn import ChatSession
-from demo2_schema import route, make_quiz
+from demo2_schema import Route, route, make_quiz
 from demo4_agent import run_agent
 import rag
 
@@ -39,7 +39,10 @@ def main():
             chat.options["temperature"] = float(text.split()[1])
             con.print(f"[dim]temperature = {chat.options['temperature']}[/dim]"); continue
 
-        r = route(text)
+        try:
+            r = route(text)
+        except Exception:                      # invalid JSON from the model -> safe default
+            r = Route(intent="concept_question", topic=text[:40], confidence=0.0)
         con.print(f"[dim]router -> intent={r.intent} topic='{escape(r.topic)}' conf={r.confidence:.2f}[/dim]")
 
         if r.intent == "off_topic":
@@ -61,7 +64,7 @@ def main():
             bot_says(con, ("Correct! " if ok else f"Answer: {'ABCD'[q.correct_index]}. ") + q.explanation)
             continue
 
-        # concept_question / course_logistics -> RAG, inside the multi-turn session
+        # concept_question / code_question -> RAG, inside the multi-turn session
         hits = rag.search(text, k=3)
         con.print(f"[dim]retrieved: {', '.join(h['source'] + '/' + h['section'] for h in hits)}[/dim]")
         chat.history.append({"role": "user", "content":

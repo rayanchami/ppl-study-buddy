@@ -1,52 +1,55 @@
 ──────────── Demo 3 - RAG over our course notes  (chat: qwen2.5:3b, embeddings: nomic-embed-text) ────────────
-Indexed 26 chunks from 5 markdown files in 3.0 s
+Indexed 30 chunks from 5 markdown files in 3.4 s
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-You > How much is the bonus project worth, and when is the presentation?
+You > In practice exercise PP-3, what are i and a after the call under pass-by-reference and under 
+pass-by-name?
 ╭─ WITHOUT RAG ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The bonus project is typically worth a significant portion of the final grade, often around 20-30%. As for │
-│ the presentation, it usually takes place at the end of the semester, right before the final exams. Exact   │
-│ dates can vary, so check your course syllabus or reach out to your instructor for the most accurate        │
-│ information.                                                                                               │
+│ Under pass-by-reference, if `i` and `a` are initialized to some values before the function call, they will │
+│ be modified within the function call as the function uses the same memory locations for `i` and `a`.       │
+│                                                                                                            │
+│ Under pass-by-name (or pass-by-value), `i` and `a` are copied to the function's parameters, so any changes │
+│ made within the function do not affect the original `i` and `a` outside the function. Here's a simple      │
+│ example:                                                                                                   │
+│                                                                                                            │
+│ ```python                                                                                                  │
+│ # Pass-by-reference example                                                                                │
+│ def modify(i, a):                                                                                          │
+│     i = 10                                                                                                 │
+│     a[0] = 20                                                                                              │
+│                                                                                                            │
+│ i = 5                                                                                                      │
+│ a = [30]                                                                                                   │
+│ modify(i, a)                                                                                               │
+│ print(i, a[0])  # Output will be 10, 20                                                                    │
+│                                                                                                            │
+│ # Pass-by-name example                                                                                     │
+│ def modify(i, a):                                                                                          │
+│     i = 10                                                                                                 │
+│     a = [30, 40]  # This is a new list, not the original a                                                 │
+│                                                                                                            │
+│ i = 5                                                                                                      │
+│ a = [30]                                                                                                   │
+│ modify(i, a)                                                                                               │
+│ print(i, a)  # Output will be 5, [30, 40]                                                                  │
+│ ```                                                                                                        │
+│                                                                                                            │
+│ In the pass-by-name example, `i` and `a` are copied, so changes within the function do not affect the      │
+│ original variables outside.                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 72 tok | output 69 tok | 16.3 tok/s | total 4.58 s
-             Retrieved notes (41 ms)              
-┏━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ # ┃ score ┃ source             ┃ section       ┃
-┡━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ 1 │ 0.702 │ course_info.md     │ Bonus project │
-│ 2 │ 0.543 │ course_info.md     │ Final exam    │
-│ 3 │ 0.474 │ lambda_calculus.md │ Syntax        │
-└───┴───────┴────────────────────┴───────────────┘
+prompt 83 tok | output 282 tok | 14.7 tok/s | total 19.64 s
+                            Retrieved notes (90 ms)                            
+┏━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ score ┃ source               ┃ section                                  ┃
+┡━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.690 │ parameter_passing.md │ Practice exercise PP-3                   │
+│ 2 │ 0.641 │ parameter_passing.md │ Pass by name                             │
+│ 3 │ 0.630 │ parameter_passing.md │ Pass by value-result (copy-in, copy-out) │
+└───┴───────┴──────────────────────┴──────────────────────────────────────────┘
 ╭─ WITH RAG ─────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The bonus project is worth 4% of the final grade. The presentation for the bonus project is scheduled on   │
-│ Monday, December 7, 2026.                                                                                  │
+│ Under pass-by-reference, i becomes 2 and a becomes [20, 20, 30]. Under pass-by-name, i becomes 2 and a     │
+│ becomes [10, 40, 30].                                                                                      │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 483 tok | output 35 tok | 17.2 tok/s | total 6.72 s
-──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-You > What is the swap(i, a[i]) example in our notes about, and why does it fail?
-╭─ WITHOUT RAG ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The example `swap(i, a[i])` suggests a function or method intended to swap the value of an index `i` with  │
-│ the value at index `i` in an array `a`. This is problematic because `a[i]` is actually the value at index  │
-│ `i`, not the element itself. To swap the elements, you should swap the values directly: `swap(a[i], a[j])` │
-│ where `j` is the index you want to swap with `i`. This ensures both values are swapped correctly.          │
-╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 79 tok | output 108 tok | 17.4 tok/s | total 6.55 s
-                         Retrieved notes (45 ms)                         
-┏━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃ # ┃ score ┃ source               ┃ section                            ┃
-┡━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
-│ 1 │ 0.620 │ parameter_passing.md │ Pass by name                       │
-│ 2 │ 0.604 │ types_and_memory.md  │ Dangling pointers and leaks        │
-│ 3 │ 0.604 │ parameter_passing.md │ Pass by sharing (object reference) │
-└───┴───────┴──────────────────────┴────────────────────────────────────┘
-╭─ WITH RAG ─────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The swap(i, a[i]) example in the notes from [1] discusses a classic issue with parameter passing modes,    │
-│ specifically pass by name. This mode, used in languages like Algol 60, causes the example to fail. In this │
-│ context, the function swap is intended to swap the values of i and a[i], but since a[i] is re-evaluated    │
-│ each time i changes, the swap operation does not work as expected. The re-evaluation of a[i] means that    │
-│ the value of i is not correctly reflected in the swap, leading to the operation failing.                   │
-╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 404 tok | output 120 tok | 16.9 tok/s | total 11.06 s
+prompt 601 tok | output 49 tok | 14.0 tok/s | total 10.46 s
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 You > In the course scope quiz, what does g() return under static vs dynamic scoping?
 ╭─ WITHOUT RAG ──────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -76,8 +79,8 @@ You > In the course scope quiz, what does g() return under static vs dynamic sco
 │ ```                                                                                                        │
 │ In dynamic scoping, the last assignment to `x` in the caller's scope is used.                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 76 tok | output 172 tok | 17.2 tok/s | total 10.29 s
-                      Retrieved notes (40 ms)                      
+prompt 76 tok | output 172 tok | 15.0 tok/s | total 11.78 s
+                      Retrieved notes (43 ms)                      
 ┏━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ # ┃ score ┃ source                 ┃ section                    ┃
 ┡━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
@@ -91,4 +94,46 @@ prompt 76 tok | output 172 tok | 17.2 tok/s | total 10.29 s
 │ the most recent definition of x within the call stack of g() is used, making f() see the x that g() has    │
 │ locally defined.                                                                                           │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-prompt 420 tok | output 81 tok | 17.0 tok/s | total 8.77 s
+prompt 420 tok | output 81 tok | 14.2 tok/s | total 10.26 s
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+You > In course example G2, how does the grammar make a - b - c and a - b * c parse correctly?
+╭─ WITHOUT RAG ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│ In G2, the grammar likely includes rules that handle operator precedence and associativity. For            │
+│ expressions like `a - b - c` and `a - b * c`, it would use rules that specify that subtraction (`-`) has   │
+│ lower precedence than multiplication (`*`).                                                                │
+│                                                                                                            │
+│ For `a - b - c`, the grammar might have a rule like:                                                       │
+│ ```                                                                                                        │
+│ expr: expr - expr                                                                                          │
+│ ```                                                                                                        │
+│ For `a - b * c`, it would have:                                                                            │
+│ ```                                                                                                        │
+│ expr: expr - expr                                                                                          │
+│       | expr * expr                                                                                        │
+│ ```                                                                                                        │
+│ This ensures that `-` binds tighter to its right, so `a - b - c` is parsed as `a - (b - c)`, and `a - b *  │
+│ c` is parsed as `(a - b) * c`. The multiplication rule binds tighter, so it's evaluated first.             │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 83 tok | output 172 tok | 15.1 tok/s | total 11.82 s
+                            Retrieved notes (49 ms)                            
+┏━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ score ┃ source                  ┃ section                               ┃
+┡━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.741 │ syntax_and_semantics.md │ Course example G2: removing ambiguity │
+│ 2 │ 0.706 │ syntax_and_semantics.md │ Parse trees and ambiguity             │
+│ 3 │ 0.613 │ syntax_and_semantics.md │ Static semantics                      │
+└───┴───────┴─────────────────────────┴───────────────────────────────────────┘
+╭─ WITH RAG ─────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ In course example G2, the grammar structure helps resolve the ambiguity in expressions like a - b - c and  │
+│ a - b * c. The grammar G2 is defined as:                                                                   │
+│                                                                                                            │
+│     E ::= E - T | T                                                                                        │
+│     T ::= T * F | F                                                                                        │
+│     F ::= ( E ) | id                                                                                       │
+│                                                                                                            │
+│ This structure ensures that the unary minus operator - binds to its operand more tightly than the binary   │
+│ operations *, by placing the unary minus at a higher precedence level (in E) than the binary operations    │
+│ (in T). Thus, a - b - c is parsed as (a - b) - c, while a - b * c is parsed as a - (b * c), resolving the  │
+│ ambiguity.                                                                                                 │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+prompt 405 tok | output 144 tok | 14.5 tok/s | total 14.23 s

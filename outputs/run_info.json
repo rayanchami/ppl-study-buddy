@@ -7,10 +7,10 @@
     "ollama": "ollama version is 0.40.21"
   },
   "demo_seconds": {
-    "demo1": 32.5,
-    "demo2": 62.9,
-    "demo3": 51.1,
-    "demo4": 42.0,
-    "demo5": 66.9
+    "demo1": 86.0,
+    "demo2": 77.2,
+    "demo3": 81.8,
+    "demo4": 51.6,
+    "demo5": 74.5
   }
 }

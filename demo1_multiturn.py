@@ -14,11 +14,11 @@ MAX_TURNS = 6          # keep only the last 6 user/assistant pairs (+ system pro
 OPTIONS = {"temperature": 0.3, "num_ctx": 4096}
 
 SCRIPT = [
-    "Hi! I'm getting ready for my Principles of Programming Languages final.",
-    "What's the difference between static and dynamic scoping?",
+    "Hi, I'm Rayan. I keep mixing up static and dynamic scoping.",
+    "Can you explain the difference?",
     "Can you show a tiny Python example of the first one?",
     "Which of the two does Python use?",
-    "What exam did I say I was preparing for?",
+    "What's my name, and which topic did I say I keep mixing up?",
 ]
 
 

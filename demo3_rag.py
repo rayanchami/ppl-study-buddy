@@ -11,9 +11,9 @@ from common import (CHAT_MODEL, SYSTEM_PROMPT, new_console, save_screenshot, sta
 import rag
 
 QUESTIONS = [
-    "How much is the bonus project worth, and when is the presentation?",
-    "What is the swap(i, a[i]) example in our notes about, and why does it fail?",
+    "In practice exercise PP-3, what are i and a after the call under pass-by-reference and under pass-by-name?",
     "In the course scope quiz, what does g() return under static vs dynamic scoping?",
+    "In course example G2, how does the grammar make a - b - c and a - b * c parse correctly?",
 ]
 OPTIONS = {"temperature": 0, "num_ctx": 4096}
 

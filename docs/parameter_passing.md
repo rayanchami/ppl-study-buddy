@@ -17,3 +17,12 @@ The argument expression is substituted, unevaluated, for the parameter and re-ev
 
 ## Pass by need (lazy evaluation)
 Like pass by name, but the argument is evaluated at most once and the result is cached (memoized). Haskell uses call by need.
+
+## Practice exercise PP-3
+    procedure p(x, y) { x = x + 1; y = y * 2 }
+    i = 1; a = [10, 20, 30]      (arrays are 1-indexed)
+    call p(i, a[i])
+Pass by value: nothing changes, so i = 1 and a = [10, 20, 30].
+Pass by reference: x aliases i and y aliases a[1], fixed at the call. i becomes 2 and a[1] becomes 20, so a = [20, 20, 30].
+Pass by name: x is replaced by i and y by a[i], re-evaluated on every use. i becomes 2 first, so y = y * 2 updates a[2], giving a = [10, 40, 30].
+The difference comes from when a[i] is evaluated: once at the call (reference) or at each use (name).

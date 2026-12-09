@@ -5,7 +5,6 @@ results back, and repeats until the model answers in plain text (max MAX_STEPS r
 """
 import ast
 import operator
-from datetime import date
 
 import ollama
 from rich.markup import escape
@@ -18,24 +17,28 @@ MAX_STEPS = 5
 
 # ---- the tools (ordinary Python functions) ------------------------------------
 def search_course_notes(query: str) -> str:
-    """Search the course notes (logistics, scoping, parameter passing, lambda calculus, types).
+    """Search the course notes (scoping, parameter passing, lambda calculus, syntax, types).
 
     Args:
-        query: what to look for, e.g. 'final exam date'
+        query: what to look for, e.g. 'practice exercise PP-3'
     """
     hits = rag.search(query, k=2)
     return rag.context_block(hits)
 
 
-def days_between(start: str, end: str) -> str:
-    """Number of days from start to end.
+def church_numeral(n: int) -> str:
+    """Write the Church numeral for a whole number n as a lambda term.
 
     Args:
-        start: first date, format YYYY-MM-DD
-        end: second date, format YYYY-MM-DD
+        n: a whole number from 0 to 20
     """
-    d = (date.fromisoformat(end) - date.fromisoformat(start)).days
-    return f"{d} days from {start} to {end}"
+    n = int(n)
+    if not 0 <= n <= 20:
+        raise ValueError("n must be between 0 and 20")
+    body = "x"
+    for _ in range(n):
+        body = f"f ({body})" if body != "x" else "f x"
+    return f"{n} = \u03bbf. \u03bbx. {body}"
 
 
 _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
@@ -59,10 +62,10 @@ def calculator(expression: str) -> str:
     return str(ev(ast.parse(expression, mode="eval").body))
 
 
-TOOLS = {f.__name__: f for f in (search_course_notes, days_between, calculator)}
+TOOLS = {f.__name__: f for f in (search_course_notes, church_numeral, calculator)}
 
-SYSTEM = ("You are PPL Study Buddy. Today is 2026-12-06. Use the tools to look up course facts "
-          "and to do any date or arithmetic calculation - never guess numbers. "
+SYSTEM = ("You are PPL Study Buddy. Use the tools to look up facts and examples in the course notes, "
+          "to do any arithmetic, and to write Church numerals - never guess numbers. "
           "When you have everything, give a short final answer.")
 
 
@@ -93,21 +96,21 @@ def run_agent(question: str, con=None, model: str = CHAT_MODEL) -> dict:
 
 
 QUESTIONS = [
-    "How many days do I have between the bonus presentation and the final exam?",
-    "The bonus is worth how many percent? If my grade is 78%, what is it with the full bonus added?",
+    "What is the Church numeral for 2 + 3? Write out the lambda term.",
+    "In practice exercise PP-3 from my notes, what is the sum of the elements of a after the call under pass-by-name?",
 ]
 
 
 def tool_call_reliability(model: str, tries: int = 3) -> dict:
-    """Does the model call days_between correctly (right tool, right ISO dates) on a plain question?"""
+    """Does the model call church_numeral correctly (right tool, n = 4) on a plain question?"""
     ok = 0
     for _ in range(tries):
         resp = ollama.chat(model=model, tools=list(TOOLS.values()), options={"temperature": 0.7},
                            messages=[{"role": "system", "content": SYSTEM},
-                                     {"role": "user", "content": "How many days from 2026-12-07 to 2026-12-12?"}])
+                                     {"role": "user", "content": "Write the Church numeral for 4."}])
         calls = resp.message.tool_calls or []
-        if any(c.function.name == "days_between" and
-               {str(v) for v in c.function.arguments.values()} == {"2026-12-07", "2026-12-12"}
+        if any(c.function.name == "church_numeral" and
+               [str(v) for v in c.function.arguments.values()] == ["4"]
                for c in calls):
             ok += 1
     return {"model": model, "correct_calls": ok, "tries": tries}
@@ -125,7 +128,7 @@ def main():
     con.rule("[bold]Which model sizes can call tools reliably?[/bold]")
     rel = [tool_call_reliability(m) for m in SMALL_MODELS]
     for r in rel:
-        con.print(f"{r['model']:>14}: correct days_between call {r['correct_calls']}/{r['tries']}")
+        con.print(f"{r['model']:>14}: correct church_numeral call {r['correct_calls']}/{r['tries']}")
     save_json("demo4_agent", {"runs": runs, "tool_reliability": rel})
     save_screenshot(con, "demo4_agent", "demo4_agent.py")
 

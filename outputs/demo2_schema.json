@@ -3,13 +3,13 @@
     {
       "message": "Can you explain pass-by-name with an example?",
       "intent": "concept_question",
-      "topic": "pass-by-name in Programming Languages",
+      "topic": "Programming Languages",
       "confidence": 1.0
     },
     {
-      "message": "When is the bonus presentation and how long should it be?",
-      "intent": "quiz_request",
-      "topic": "bonus presentation duration and timing",
+      "message": "What does this print? x = 1; def f(): return x; def g(): x = 2; return f(); print(g())",
+      "intent": "code_question",
+      "topic": "function calls and variable scoping in Python",
       "confidence": 1.0
     },
     {
@@ -19,39 +19,39 @@
       "confidence": 1.0
     },
     {
-      "message": "How many days are there between Dec 7 and Dec 12?",
+      "message": "What is the Church numeral for 2 + 3?",
       "intent": "calculation",
-      "topic": "date math",
+      "topic": "Church numerals",
       "confidence": 1.0
     },
     {
       "message": "What's a good pizza place near campus?",
       "intent": "off_topic",
-      "topic": "pizza place near campus",
+      "topic": "pizza_near_campus",
       "confidence": 1.0
     },
     {
       "message": "why does my closure remember a variable after the outer function returned",
       "intent": "concept_question",
-      "topic": "closure and variable scope in programming languages",
+      "topic": "closure and variable scoping in programming languages",
       "confidence": 0.95
     }
   ],
   "quiz": {
-    "question": "Which of the following expressions in lambda calculus represents the identity function, i.e., f(x) = x for all x? ",
+    "question": "Which of the following options correctly describes the beta reduction of the lambda expression (\n x . x y ) z ?\n\nA) z y\n\nB) z z\n\nC) y z\n\nD) z x y",
     "options": [
-      "\u03bbx.x",
-      "\u03bbx.x(x)",
-      "\u03bbx.x(x) + 1",
-      "\u03bbx.x(x) * 2"
+      "z y",
+      "z z",
+      "y z",
+      "z x y"
     ],
     "correct_index": 0,
-    "explanation": "The correct answer is the first option, \u03bbx.x, which represents the identity function."
+    "explanation": "The beta reduction of the expression (\n x . x y ) z involves substituting z for x in the body of the lambda expression, which is y. Therefore, the correct result is z y."
   },
   "reliability": [
     {
       "model": "qwen2.5:0.5b",
-      "prompt_only_valid": 3,
+      "prompt_only_valid": 4,
       "schema_valid": 5,
       "tries": 8
     },

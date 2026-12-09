@@ -1,19 +1,35 @@
-─── Demo 4 - Tool calling agent  (model: qwen2.5:3b, tools: search_course_notes, days_between, calculator) ───
+── Demo 4 - Tool calling agent  (model: qwen2.5:3b, tools: search_course_notes, church_numeral, calculator) ──
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-You > How many days do I have between the bonus presentation and the final exam?
-step 1  tool call -> days_between(end='2026-12-12', start='2026-12-08')
-           result -> 4 days from 2026-12-08 to 2026-12-12
+You > What is the Church numeral for 2 + 3? Write out the lambda term.
+step 1  tool call -> church_numeral(n=2)
+           result -> 2 = λf. λx. f (f x)
+step 1  tool call -> calculator(expression='2 + 3')
+           result -> 5
+step 1  tool call -> church_numeral(n=5)
+           result -> 5 = λf. λx. f (f (f (f (f x))))
 ╭─ Final answer (step 2) ────────────────────────────────────────────────────────────────────────────────────╮
-│ You have 4 days between the bonus presentation and the final exam.                                         │
+│ The Church numeral for 2 is represented as:                                                                │
+│ λf. λx. f (f x)                                                                                            │
+│                                                                                                            │
+│ And the Church numeral for 5 is represented as:                                                            │
+│ λf. λx. f (f (f (f (f x))))                                                                                │
+│                                                                                                            │
+│ Therefore, the final answer is:                                                                            │
+│ λf. λx. f (f (f (f (f x))))                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-You > The bonus is worth how many percent? If my grade is 78%, what is it with the full bonus added?
-step 1  tool call -> calculator(expression='78 + (78 * 0.1)')
-           result -> 85.8
+You > In practice exercise PP-3 from my notes, what is the sum of the elements of a after the call under 
+pass-by-name?
+step 1  tool call -> search_course_notes(query='practice exercise PP-3')
+           result -> [1] (parameter_passing.md / Practice exercise PP-3) Parameter passing modes > Practice 
+exercise PP-3 procedure p(x, y) { x = x + 1; y = y * 2 }     i = 1; a = [...
 ╭─ Final answer (step 2) ────────────────────────────────────────────────────────────────────────────────────╮
-│ With the full bonus added, your grade would be 85.8%.                                                      │
+│ Based on the information provided in the notes, when the procedure p is called under pass-by-name mode,    │
+│ the value of a[1] (which is 20) is used to update the value of y. This means that y is replaced by a[1]    │
+│ and then y is updated by y * 2. Therefore, the final value of a after the call under pass-by-name mode is  │
+│ [10, 40, 30].                                                                                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ───────────────────────────────── Which model sizes can call tools reliably? ─────────────────────────────────
-  qwen2.5:0.5b: correct days_between call 3/3
-  qwen2.5:1.5b: correct days_between call 3/3
-    qwen2.5:3b: correct days_between call 3/3
+  qwen2.5:0.5b: correct church_numeral call 3/3
+  qwen2.5:1.5b: correct church_numeral call 3/3
+    qwen2.5:3b: correct church_numeral call 3/3

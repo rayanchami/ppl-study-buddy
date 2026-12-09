@@ -3,13 +3,13 @@
 ┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ model        ┃ load s (cold) ┃ tok/s ┃ total s ┃ memory GB ┃ answer                                        ┃
 ┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
-│ qwen2.5:0.5b │ 0.86          │ 71.9  │ 0.49    │ 0.46      │ Under pass-by-reference, `swap(a, b)`         │
+│ qwen2.5:0.5b │ 1.08          │ 64.23 │ 0.56    │ 0.46      │ Under pass-by-reference, `swap(a, b)`         │
 │              │               │       │         │           │ modifies the caller's variables `a` and `b`   │
 │              │               │       │         │           │ directly, without creating a new local copy.  │
-│ qwen2.5:1.5b │ 1.34          │ 34.77 │ 0.79    │ 1.11      │ Under pass-by-reference, the `swap(a, b)`     │
+│ qwen2.5:1.5b │ 1.82          │ 29.67 │ 0.93    │ 1.11      │ Under pass-by-reference, the `swap(a, b)`     │
 │              │               │       │         │           │ function modifies the caller's variables `a`  │
 │              │               │       │         │           │ and `b`.                                      │
-│ qwen2.5:3b   │ 1.61          │ 17.73 │ 1.94    │ 2.09      │ Under pass-by-reference, the `swap(a, b)`     │
+│ qwen2.5:3b   │ 2.86          │ 15.97 │ 2.15    │ 2.09      │ Under pass-by-reference, the `swap(a, b)`     │
 │              │               │       │         │           │ function directly manipulates the caller's    │
 │              │               │       │         │           │ variables `a` and `b` by exchanging their     │
 │              │               │       │         │           │ values.                                       │

@@ -17,7 +17,7 @@ from common import CHAT_MODEL, SMALL_MODELS, new_console, save_screenshot, bot_s
 
 
 class Route(BaseModel):
-    intent: Literal["concept_question", "course_logistics", "quiz_request",
+    intent: Literal["concept_question", "code_question", "quiz_request",
                     "calculation", "off_topic"]
     topic: str = Field(description="short topic, e.g. 'parameter passing'")
     confidence: float = Field(ge=0, le=1)
@@ -32,16 +32,16 @@ class Quiz(BaseModel):
 
 ROUTER_PROMPT = (
     "Classify the student's message for a Programming Languages course chatbot.\n"
-    "intent must be one of: concept_question (asks to explain a PL concept), course_logistics "
-    "(deadlines, grading, exam, project rules), quiz_request (wants to be quizzed), "
-    "calculation (needs arithmetic or date math), off_topic (anything unrelated).\n"
+    "intent must be one of: concept_question (asks to explain a PL concept), code_question "
+    "(asks what a piece of code prints or does), quiz_request (wants to be quizzed), "
+    "calculation (needs arithmetic or building a Church numeral), off_topic (anything unrelated).\n"
     "Message: {msg}"
 )
 
 # What our code does for each intent (this is the "flow control" part).
 ACTIONS = {
     "concept_question": "answer with RAG over course notes",
-    "course_logistics": "answer with RAG over course_info.md",
+    "code_question": "RAG + trace the code step by step",
     "quiz_request": "generate Quiz object, grade in Python",
     "calculation": "send to tool-calling agent",
     "off_topic": "polite refusal, NO second LLM call",
@@ -49,9 +49,9 @@ ACTIONS = {
 
 MESSAGES = [
     "Can you explain pass-by-name with an example?",
-    "When is the bonus presentation and how long should it be?",
+    "What does this print? x = 1; def f(): return x; def g(): x = 2; return f(); print(g())",
     "Quiz me on lambda calculus!",
-    "How many days are there between Dec 7 and Dec 12?",
+    "What is the Church numeral for 2 + 3?",
     "What's a good pizza place near campus?",
     "why does my closure remember a variable after the outer function returned",
 ]

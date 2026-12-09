@@ -1,33 +1,48 @@
 {
   "runs": [
     {
-      "question": "How many days do I have between the bonus presentation and the final exam?",
-      "answer": "You have 4 days between the bonus presentation and the final exam.",
+      "question": "What is the Church numeral for 2 + 3? Write out the lambda term.",
+      "answer": "The Church numeral for 2 is represented as:\n\u03bbf. \u03bbx. f (f x)\n\nAnd the Church numeral for 5 is represented as:\n\u03bbf. \u03bbx. f (f (f (f (f x))))\n\nTherefore, the final answer is:\n\u03bbf. \u03bbx. f (f (f (f (f x))))",
       "steps": 2,
       "trace": [
         {
           "step": 1,
-          "tool": "days_between",
+          "tool": "church_numeral",
           "args": {
-            "end": "2026-12-12",
-            "start": "2026-12-08"
+            "n": 2
           },
-          "result": "4 days from 2026-12-08 to 2026-12-12"
-        }
-      ]
-    },
-    {
-      "question": "The bonus is worth how many percent? If my grade is 78%, what is it with the full bonus added?",
-      "answer": "With the full bonus added, your grade would be 85.8%.",
-      "steps": 2,
-      "trace": [
+          "result": "2 = \u03bbf. \u03bbx. f (f x)"
+        },
         {
           "step": 1,
           "tool": "calculator",
           "args": {
-            "expression": "78 + (78 * 0.1)"
+            "expression": "2 + 3"
           },
-          "result": "85.8"
+          "result": "5"
+        },
+        {
+          "step": 1,
+          "tool": "church_numeral",
+          "args": {
+            "n": 5
+          },
+          "result": "5 = \u03bbf. \u03bbx. f (f (f (f (f x))))"
+        }
+      ]
+    },
+    {
+      "question": "In practice exercise PP-3 from my notes, what is the sum of the elements of a after the call under pass-by-name?",
+      "answer": "Based on the information provided in the notes, when the procedure p is called under pass-by-name mode, the value of a[1] (which is 20) is used to update the value of y. This means that y is replaced by a[1] and then y is updated by y * 2. Therefore, the final value of a after the call under pass-by-name mode is [10, 40, 30].",
+      "steps": 2,
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_course_notes",
+          "args": {
+            "query": "practice exercise PP-3"
+          },
+          "result": "[1] (parameter_passing.md / Practice exercise PP-3)\nParameter passing modes > Practice exercise PP-3\nprocedure p(x, y) { x = x + 1; y = y * 2 }\n    i = 1; a = [10, 20, 30]      (arrays are 1-indexed)\n    call p(i, a[i])\nPass by value: nothing changes, so i = 1 and a = [10, 20, 30].\nPass by reference"
         }
       ]
     }
