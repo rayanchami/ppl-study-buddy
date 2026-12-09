@@ -1,6 +1,6 @@
 # PPL Study Buddy
 
-A study chatbot for programming languages concepts (COMP 4400, Principles of Programming Languages) that runs entirely on a laptop with [Ollama](https://ollama.com) and the Qwen 2.5 models. No GPU and no cloud API.
+A study chatbot for programming languages concepts that runs entirely on a laptop with [Ollama](https://ollama.com) and the Qwen 2.5 models. No GPU and no cloud API.
 
 **Rayan Chami · COMP 4400 bonus project · December 2026** · [One-page report](report.pdf)
 
